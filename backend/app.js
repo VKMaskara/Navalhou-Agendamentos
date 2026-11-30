@@ -2,45 +2,46 @@ import express from 'express';
 import 'dotenv/config';
 import cors from 'cors';
 
-import authRoute from './src/routes/auth.routes.js';
+// ─── Middlewares ──────────────────────────────────────────────────────────────
 import errorHandler from './src/middlewares/errorHandler.js';
-import userRoute from './src/routes/user.routes.js';
+
+// ─── Rotas ────────────────────────────────────────────────────────────────────
+import authRoute from './src/routes/auth.routes.js';
 import barbershopRoute from './src/routes/barbershop.routes.js';
-import serviceRoute from './src/routes/service.routes.js'
-import BarberServiceRoute from './src/routes/barberService.route.js'
-import businessHoursRoute from './src/routes/businessHours.routes.js'
+import userRoute from './src/routes/user.routes.js';
+import serviceRoute from './src/routes/service.routes.js';
+import barberServiceRoute from './src/routes/barberService.route.js';
+import businessHoursRoute from './src/routes/businessHours.routes.js';
+import scheduleBlockRoute from './src/routes/scheduleBlock.routes.js';
 
 const app = express();
 
 app.use(express.json());
 app.use(cors());
 
-
-
-
-// ─── Rotas públicas ───────────────────────────────────────────────────────────
+// ─── Rota raiz ────────────────────────────────────────────────────────────────
 app.get('/', (req, res) => {
     res.send('Bem-vindo ao NAVALHOU Rodando com Express.js');
 });
 
-// ─── Rota login  ──────────────────────────────────────────────────────────
+// ─── Autenticação ─────────────────────────────────────────────────────────────
 app.use('/api/auth', authRoute);
 
-// ─── Rotas barbearias / cadastro ──────────────────────────────────────────────────────────
+// ─── Barbearias / cadastro ────────────────────────────────────────────────────
 app.use('/api/barbershops', barbershopRoute);
-app.use('/api/business-hours', businessHoursRoute)
 
-
-// ─── Rotas privadas ──────────────────────────────────────────────────────────
+// ─── Usuários ─────────────────────────────────────────────────────────────────
 app.use('/api/users', userRoute);
 
-// ─── Rotas Service ──────────────────────────────────────────────────────────
+// ─── Serviços (catálogo) e vínculo barbeiro ↔ serviço ─────────────────────────
 app.use('/api/services', serviceRoute);
+app.use('/api/barber-services', barberServiceRoute);
 
-// ─── Rotas BarberService ───────────────────────────────────────────────────
-app.use('/api/barber-services', BarberServiceRoute);
+// ─── Agenda: horários de funcionamento e bloqueios ────────────────────────────
+app.use('/api/business-hours', businessHoursRoute);
+app.use('/api/schedule-blocks', scheduleBlockRoute);
 
-// ─── Middleware de tratamento de erros ─────────────────────────────────
-app.use (errorHandler);
+// ─── Tratamento de erros (sempre por último) ──────────────────────────────────
+app.use(errorHandler);
 
 export default app;
