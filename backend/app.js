@@ -9,6 +9,7 @@ import errorHandler from './src/middlewares/errorHandler.js';
 import authRoute from './src/routes/auth.routes.js';
 import barbershopRoute from './src/routes/barbershop.routes.js';
 import userRoute from './src/routes/user.routes.js';
+import customerRoute from './src/routes/Customer.routes.js';
 import serviceRoute from './src/routes/service.routes.js';
 import barberServiceRoute from './src/routes/barberService.route.js';
 import businessHoursRoute from './src/routes/businessHours.routes.js';
@@ -32,6 +33,9 @@ app.use('/api/barbershops', barbershopRoute);
 
 // ─── Usuários ─────────────────────────────────────────────────────────────────
 app.use('/api/users', userRoute);
+
+// ─── Clientes ─────────────────────────────────────────────────────────────────
+app.use('/api/customers', customerRoute);
 
 // ─── Serviços (catálogo) e vínculo barbeiro ↔ serviço ─────────────────────────
 app.use('/api/services', serviceRoute);

@@ -21,7 +21,6 @@ Para realizar um agendamento, o cliente deve possuir:
 - E-mail.
 
 ---
-
 # 💈 Barbeiros
 
 ## RN004 — Cadastro de barbeiros

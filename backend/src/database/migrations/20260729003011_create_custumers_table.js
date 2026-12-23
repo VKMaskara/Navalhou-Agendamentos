@@ -9,17 +9,18 @@ export async function up(knex) {
             .notNullable()
             .references('id')
             .inTable('barbershops')
+            .unique()
         table
             .string('name', 150)
             .notNullable()
         table
             .string('phone', 20)
             .notNullable()
-            
+            .unique()
         table
             .string('email', 150)
             .notNullable()
-            
+            .unique()
         table
             .text('notes', 500)
         table
@@ -36,5 +37,5 @@ export async function up(knex) {
 }
 
 export async function down(knex) {
-    await knex.schema.dropTable('costumers')
+    await knex.schema.dropTable('custumers')
 }
